@@ -1,0 +1,11 @@
+FROM nginx:alpine
+
+ARG DOKPLOY_COMMIT_HASH
+ARG DOKPLOY_COMMIT_MESSAGE
+
+ENV DOKPLOY_COMMIT_HASH=$DOKPLOY_COMMIT_HASH
+ENV DOKPLOY_COMMIT_MESSAGE=$DOKPLOY_COMMIT_MESSAGE
+
+RUN echo "<!DOCTYPE html><html><body><h1>Dokploy Commit Info Test</h1><p>Commit: ${DOKPLOY_COMMIT_HASH}</p><p>Message: ${DOKPLOY_COMMIT_MESSAGE}</p></body></html>" > /usr/share/nginx/html/index.html
+
+EXPOSE 80
